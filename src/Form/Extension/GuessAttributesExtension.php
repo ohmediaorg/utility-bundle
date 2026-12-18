@@ -32,7 +32,7 @@ class GuessAttributesExtension extends AbstractTypeExtension
     {
         $parent = $form->getParent();
 
-        if ($parent->getConfig()->getInheritData()) {
+        while ($parent->getConfig()->getInheritData()) {
             $parent = $parent->getParent();
         }
 
