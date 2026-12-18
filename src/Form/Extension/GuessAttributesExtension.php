@@ -30,7 +30,17 @@ class GuessAttributesExtension extends AbstractTypeExtension
 
     public function buildView(FormView $view, FormInterface $form, array $options): void
     {
-        $dataClass = $form->getParent()->getConfig()->getDataClass();
+        $parent = $form->getParent();
+
+        while ($parent && $parent->getConfig()->getInheritData()) {
+            $parent = $parent->getParent();
+        }
+
+        if (!$parent) {
+            return;
+        }
+
+        $dataClass = $parent->getConfig()->getDataClass();
         $property = $form->getName();
 
         if (!$dataClass || !class_exists($dataClass)) {
